@@ -1,6 +1,6 @@
 # Pirata Maluco
 
-Jogo para a TV com celulares: 24 espadas no barril e uma delas faz o pirata pular. Cada um, na sua vez, escolhe uma espada no celular e arrasta para puxar. Abra em https://netocatto.github.io/pirata-maluco/
+Jogo para a TV com celulares: 16, 20 ou 24 espadas no barril e uma delas faz o pirata pular. Cada um, na sua vez, escolhe uma espada no celular e arrasta para puxar. Abra em https://netocatto.github.io/pirata-maluco/
 
 - `regras.js`: as regras, sem tela. A espada sorteada fica só na TV
 - `dados.js`, `cena.js`: as camadas do desenho, usadas na TV e no celular

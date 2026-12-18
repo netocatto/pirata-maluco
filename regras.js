@@ -1,15 +1,15 @@
 // Regras do Pirata Maluco, sem tela. A espada que solta o pirata (P.mal) só existe na TV: nunca vai para os celulares.
 // f: anuncia (nome na TV) > escolhe > puxa > tensao > ufa (nada) ou pulou > repoe (espadas voltam) > anuncia...
 (function (G) {
-  var N = 24, R = { N: N, MIN: 2, MAX: 12 };
+  var R = { QTD: [16, 20, 24], MIN: 2, MAX: 12 };
   function sorteia(n) { return Math.floor(Math.random() * n); }
-  function enche(P) { P.esp = []; for (var i = 0; i < N; i++) P.esp.push(1); P.mal = sorteia(N); P.sel = -1; P.rod++; }
+  function enche(P) { var N = P.q; P.esp = []; for (var i = 0; i < N; i++) P.esp.push(1); P.mal = sorteia(N); P.sel = -1; P.rod++; }
   // modo: 'resta' (quem solta o pirata sai, até sobrar um) ou 'rapida' (um perde e acaba)
-  R.nova = function (ids, modo) { var a = ids.slice(), i, j, t; for (i = a.length - 1; i > 0; i--) { j = sorteia(i + 1); t = a[i]; a[i] = a[j]; a[j] = t; } var P = { ids: a, fora: [], vez: 0, modo: modo, n: 1, rod: 0, f: 'anuncia', fim: null }; enche(P); return P; };
+  R.nova = function (ids, modo, q) { var a = ids.slice(), i, j, t; for (i = a.length - 1; i > 0; i--) { j = sorteia(i + 1); t = a[i]; a[i] = a[j]; a[j] = t; } var P = { ids: a, fora: [], vez: 0, modo: modo, q: q || 24, n: 1, rod: 0, f: 'anuncia', fim: null }; enche(P); return P; };
   R.da_vez = function (P) { return P.ids[P.vez]; };
   R.restam = function (P) { return P.esp.reduce(function (s, x) { return s + x; }, 0); };
   R.vivos = function (P) { return P.ids.filter(function (u) { return P.fora.indexOf(u) < 0; }); };
-  R.tensao = function (P) { return (N - R.restam(P)) / (N - 1); };                       // 0 barril cheio, 1 última espada
+  R.tensao = function (P) { return (P.q - R.restam(P)) / (P.q - 1); };                       // 0 barril cheio, 1 última espada
   R.pronto = function (P) { if (P.f !== 'anuncia') return false; P.f = 'escolhe'; P.sel = -1; P.n++; return true; };
   R.escolhe = function (P, u, i) { if (P.f !== 'escolhe' || R.da_vez(P) !== u || !P.esp[i]) return false; P.sel = i; return true; };
   R.pega = function (P, u) { if (P.f !== 'escolhe' || R.da_vez(P) !== u || P.sel < 0) return false; P.f = 'puxa'; P.n++; return true; };
