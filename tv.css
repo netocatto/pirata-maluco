@@ -5,6 +5,14 @@ html{font-size:1vw;font-size:min(1vw,1.7778vh)}
 body{background:#0d0603;color:#f6e7c4;font-family:Outfit,system-ui,sans-serif;overflow:hidden;height:100vh;display:flex;align-items:center;justify-content:center}
 #tela{position:relative;width:100rem;height:56.25rem;overflow:hidden;background:#1a0d06}
 #palco{position:absolute;inset:0;transform-origin:50% 55%;will-change:transform}
+/* mar ao fundo */
+.mar{position:absolute;left:0;top:0;width:100%;height:33rem;overflow:hidden}.cena .mar>*{position:absolute}.mar .ceu{left:-4%;top:-2rem;width:108%;height:60.8rem}.mar .agua{left:-4rem;width:108rem;height:12rem}
+.mar .onda{left:-6rem;animation:sobe 6s ease-in-out infinite alternate}.mar .onda b{display:block;height:100%;background-repeat:repeat-x;animation:corre 30s linear infinite;will-change:transform}
+.mar .brilho{left:53.1rem;width:46.9rem;height:7.8rem;background:url(img/brilho.webp?v=3) 0 0/100% 100%;animation:pisca 1.7s ease-in-out infinite alternate}.mar .b2{transform:scaleX(-1);left:57rem;animation-duration:2.3s;animation-delay:-1.1s}
+@keyframes corre{to{transform:translateX(var(--p))}}@keyframes sobe{from{transform:translateY(var(--a))}to{transform:translateY(calc(var(--a) * -1))}}@keyframes pisca{from{opacity:.15}}
+/* o navio balança: o mar inteiro sobe, desce e inclina */
+.mar{transform-origin:50% 25rem;animation:navio 5.5s ease-in-out infinite alternate}@keyframes navio{from{transform:translateY(-.55rem) rotate(-.45deg) scale(1.03)}to{transform:translateY(.55rem) rotate(.45deg) scale(1.03)}}
+@media(prefers-reduced-motion:reduce){.mar,.mar *{animation:none!important}}
 /* cena em camadas */
 .cena,.cam{position:absolute;inset:0}.cena img,.cena i{position:absolute;display:block}.cena .fundo{left:0;top:0;width:100%;height:100%}.cena .pir{transform-origin:50% 60%;will-change:transform}.cena .s,.cena .u{visibility:hidden}.cena[data-cara=s] .n,.cena[data-cara=u] .n{visibility:hidden}.cena[data-cara=s] .s,.cena[data-cara=u] .u{visibility:inherit}
 .esp.sel{-webkit-filter:drop-shadow(0 0 .5rem #ffe27a) drop-shadow(0 0 1.3rem #ffb52e) brightness(1.2);filter:drop-shadow(0 0 .5rem #ffe27a) drop-shadow(0 0 1.3rem #ffb52e) brightness(1.2)}

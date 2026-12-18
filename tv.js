@@ -1,6 +1,6 @@
 (function () {
   var R = PIRATA, $ = function (i) { return document.getElementById(i); }, AUSENTE = 15000, LENTO = 35000, VEL = window.__veloz || 1, CH = 'pm_tv';
-  var E = { et: 'sala', modo: 'resta', q: 24, js: [], P: null, em: 0 }, desde = Date.now(), some = {}, saindo = false, T, C = Cena($('cena'), 24);       // js = { u, b, nm, w vitórias, on, joga }
+  var E = { et: 'sala', modo: 'resta', q: 24, js: [], P: null, em: 0 }, desde = Date.now(), some = {}, saindo = false, T, C = Cena($('cena'), 24, true);       // js = { u, b, nm, w vitórias, on, joga }
   var alvo = 0, anda = 0, auto = null, vistoN = -1, caindo = null, zoom = 0, ultR = 0, ultB = 0, voltam = 0, lentoN = -1;
   function guarda() { E.em = Date.now(); E.cod = T.cod; try { sessionStorage.setItem(CH, JSON.stringify(E)); } catch (e) { } }
   function acha(u) { return E.js.filter(function (j) { return j.u === u; })[0]; }
@@ -75,7 +75,7 @@
   function estouro(h, fim) { var e = $('estouro'); if (estouro.h === h) return; estouro.h = h; e.innerHTML = h; e.hidden = !h; e.className = fim ? 'fim' : ''; }
   function cabe(t) { var n = t.length; $('vz2').textContent = t; $('vz2').style.fontSize = n > 11 ? '2.7rem' : n > 8 ? '3.3rem' : n > 6 ? '4.1rem' : ''; }
   function desenha() {
-    var P = E.P, jogo = E.et === 'jogo', fim = E.et === 'fim', a = adm(), f = P && P.f, nv = P ? R.tensao(P) : 0, qt = P ? P.q : E.q; if (C.n !== qt) { pulando++; caindo = null; C = Cena($('cena'), qt); desenha.et = ''; vistoN = -1; } $('entra').hidden = E.et !== 'sala'; $('vez').hidden = $('gente').hidden = $('resta').hidden = $('canto').hidden = !jogo; $('menu').hidden = jogo;
+    var P = E.P, jogo = E.et === 'jogo', fim = E.et === 'fim', a = adm(), f = P && P.f, nv = P ? R.tensao(P) : 0, qt = P ? P.q : E.q; if (C.n !== qt) { pulando++; caindo = null; C = Cena($('cena'), qt, true); desenha.et = ''; vistoN = -1; } $('entra').hidden = E.et !== 'sala'; $('vez').hidden = $('gente').hidden = $('resta').hidden = $('canto').hidden = !jogo; $('menu').hidden = jogo;
     SOM.clima(!jogo ? 'sala' : f === 'tensao' ? 'tensao' : f === 'pulou' ? 'pulou' : f === 'puxa' ? 'puxa' : 'jogo', nv);
     if (!jogo) { if (desenha.et !== E.et) { pulando++; caindo = null; voltam = 0; zoom = 0; $('palco').style.transform = ''; $('sombra').style.opacity = .25; C.treme(0, 0, 0); C.marca(-1); if (!fim) { C.pirata(true); C.cara('n'); P = null; var g = E.P; E.P = null; poeTudo(); E.P = g; P = g; } } }
     else if (P.n !== vistoN) {
@@ -90,8 +90,8 @@
       $('vz3').textContent = { anuncia: 'Prepare-se!', escolhe: P.sel < 0 ? 'Escolhendo uma espada…' : 'Vai ser essa?', puxa: 'Puxando…', tensao: 'Será que é essa?', ufa: 'Não era essa.', pulou: '', repoe: 'Ninguém sabe qual é.' }[f];
       var r = R.restam(P); $('resta').innerHTML = '<b>' + r + '</b><span>' + (r === 1 ? 'espada no barril' : 'espadas no barril') + '</span>';
       $('gente').innerHTML = P.ids.map(function (u) { var j = acha(u), o = P.fora.indexOf(u) >= 0; return '<li class="' + (u === v && f !== 'repoe' ? 'vez' : '') + (o ? ' fora' : '') + (j && !j.on ? ' off' : '') + (P.ids.length > 8 ? ' m' : '') + '">' + rosto(j ? j.b : '') + '<span>' + esc(nome(u)) + '</span></li>'; }).join('');
-      if (f === 'pulou') { var viv = R.vivos(P).length - 1, resta = P.modo === 'resta' && viv > 1; setTimeout(function () { if (E.P === P && P.f === 'pulou') estouro('<div><h2>O pirata pulou!</h2><p>' + esc(nome(v)) + (P.modo === 'rapida' ? ' puxou a espada errada e perdeu.' : ' puxou a espada errada e está fora.') + '</p><p class="k">' + (resta ? 'Ainda restam ' + viv + '. As espadas vão voltar para o barril.' : '') + '</p></div><img class="boneco" alt="" src="img/pulo.webp?v=2">'); }, 1250 / VEL); } else estouro('');
-    } else if (fim) { var g = P.fim.ganhou; if (estouro.fim !== P) { estouro.fim = P; if (g) SOM.sfx('ganhou'); } estouro('<div>' + rosto((acha(g || P.fim.perdeu) || {}).b) + '<h2>' + esc(nome(g || P.fim.perdeu)) + (g ? ' venceu!' : ' perdeu!') + '</h2><p>' + (g ? 'O único que não soltou o pirata.' : 'Soltou o pirata. Todos os outros se salvaram.') + '</p><p class="k">' + esc(a ? a.nm + ' escolhe no celular se tem outra partida.' : '') + '</p></div><img class="boneco" alt="" src="img/pulo.webp?v=2">', true); }
+      if (f === 'pulou') { var viv = R.vivos(P).length - 1, resta = P.modo === 'resta' && viv > 1; setTimeout(function () { if (E.P === P && P.f === 'pulou') estouro('<div><h2>O pirata pulou!</h2><p>' + esc(nome(v)) + (P.modo === 'rapida' ? ' puxou a espada errada e perdeu.' : ' puxou a espada errada e está fora.') + '</p><p class="k">' + (resta ? 'Ainda restam ' + viv + '. As espadas vão voltar para o barril.' : '') + '</p></div><img class="boneco" alt="" src="img/pulo.webp?v=3">'); }, 1250 / VEL); } else estouro('');
+    } else if (fim) { var g = P.fim.ganhou; if (estouro.fim !== P) { estouro.fim = P; if (g) SOM.sfx('ganhou'); } estouro('<div>' + rosto((acha(g || P.fim.perdeu) || {}).b) + '<h2>' + esc(nome(g || P.fim.perdeu)) + (g ? ' venceu!' : ' perdeu!') + '</h2><p>' + (g ? 'O único que não soltou o pirata.' : 'Soltou o pirata. Todos os outros se salvaram.') + '</p><p class="k">' + esc(a ? a.nm + ' escolhe no celular se tem outra partida.' : '') + '</p></div><img class="boneco" alt="" src="img/pulo.webp?v=3">', true); }
     else {
       estouro(''); var n = E.js.length; $('txt').textContent = !n ? 'Aponte a câmera do celular para o código.' : n < R.MIN ? 'Falta pelo menos mais uma pessoa.' : E.q + ' espadas no barril. ' + a.nm + ' começa pelo celular.';
       $('turma').innerHTML = E.js.map(function (j) { return '<div>' + rosto(j.b) + '<span>' + esc(j.nm) + (j.w ? ' <small>' + j.w + (j.w > 1 ? ' vitórias' : ' vitória') + '</small>' : '') + '</span></div>'; }).join('');
@@ -103,8 +103,8 @@
     try { v = JSON.parse(sessionStorage.getItem(CH)); } catch (e) { } if (v && v.cod === c && Date.now() - v.em < 2 * 3600e3) { E = v; E.q = E.q || 24; if (E.P) E.P.q = E.P.q || 24; E.js.forEach(function (j) { presenca(j.u, false); }); } desde = Date.now(); window.__joinURL = u; desenha();
   } });
   // a TV pode ter guardado uma página antiga: na sala de espera, confere a versão publicada e recarrega uma vez
-  var VERSAO = '2'; function confere() { var x = new XMLHttpRequest(); x.open('GET', 'versao.txt?' + Date.now()); x.onload = function () { var n = x.responseText.trim(); if (x.status !== 200 || !/^\d+$/.test(n) || +n <= +VERSAO || E.et !== 'sala' || new URLSearchParams(location.search).get('v') === n) return; location.replace('?v=' + n); }; x.send(); } confere(); setInterval(function () { if (E.et === 'sala') confere(); }, 60000);
-  ['pulo', 'chapeu'].forEach(function (n) { new Image().src = 'img/' + n + '.webp?v=2'; });
+  var VERSAO = '3'; function confere() { var x = new XMLHttpRequest(); x.open('GET', 'versao.txt?' + Date.now()); x.onload = function () { var n = x.responseText.trim(); if (x.status !== 200 || !/^\d+$/.test(n) || +n <= +VERSAO || E.et !== 'sala' || new URLSearchParams(location.search).get('v') === n) return; location.replace('?v=' + n); }; x.send(); } confere(); setInterval(function () { if (E.et === 'sala') confere(); }, 60000);
+  ['pulo', 'chapeu'].forEach(function (n) { new Image().src = 'img/' + n + '.webp?v=3'; });
   window.__pm = { E: function () { return E; }, T: T, C: function () { return C; }, muda: mudou, alvo: function () { return [alvo, anda]; } }; $('menu').onclick = menu; $('liga').onclick = function () { setTimeout(aviso, 300); }; $('menu').focus(); desenha();
   T.abre().catch(function (e) { $('txt').textContent = 'Não consegui abrir a sala. Confira a internet e recarregue a página.'; console.warn(e); });
 })();

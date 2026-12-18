@@ -1,16 +1,17 @@
-// Som da TV: a jiga e a camada de suspense tocam juntas; o suspense cresce quando sobram poucas espadas. Efeitos feitos na hora.
+// Som da TV: o mar fica ao fundo; a jiga e a camada de suspense tocam juntas; o suspense cresce quando sobram poucas espadas. Efeitos feitos na hora.
 window.SOM = (function () {
-  var D = 36.226415, AC = window.AudioContext || window.webkitAudioContext, M = { on: true }, ac, g1, g2, sf, tem = 0, fontes = [], modo = 'sala', niv = 0, bat = 0; try { M.on = localStorage.getItem('pm_musica') !== '0'; } catch (e) { }
+  var D = 36.226415, AC = window.AudioContext || window.webkitAudioContext, M = { on: true }, ac, g1, g2, g3, sf, tem = 0, fontes = [], modo = 'sala', niv = 0, bat = 0; try { M.on = localStorage.getItem('pm_musica') !== '0'; } catch (e) { }
   M.mudo = function () { return !ac || ac.state !== 'running'; }; if (!AC) { M.troca = M.sfx = M.clima = M.range = M.passa = function () { }; return M; }
-  ac = new AC(); function ganho(v) { var g = ac.createGain(); g.gain.value = v; g.connect(ac.destination); return g; } g1 = ganho(0); g2 = ganho(0); sf = ganho(.9);
+  ac = new AC(); function ganho(v) { var g = ac.createGain(); g.gain.value = v; g.connect(ac.destination); return g; } g1 = ganho(0); g2 = ganho(0); g3 = ganho(0); sf = ganho(.9);
   function vol() {
     var a = .3, b = 0, v = 1; if (modo === 'jogo') { a = .26 - .13 * niv; b = .08 + .3 * niv; v = 1 + .1 * niv; } else if (modo === 'puxa') { a = .13 - .07 * niv; b = .22 + .3 * niv; v = 1 + .1 * niv; } else if (modo === 'tensao') { a = .012; b = .08; } else if (modo === 'pulou') { a = 0; b = 0; }
-    if (!M.on) a = b = 0; g1.gain.setTargetAtTime(a, ac.currentTime, modo === 'pulou' ? .05 : .35); g2.gain.setTargetAtTime(b, ac.currentTime, modo === 'pulou' ? .05 : .35); fontes.forEach(function (s) { s.playbackRate.setTargetAtTime(v, ac.currentTime, .6); });
+    var m = modo === 'sala' ? .34 : modo === 'jogo' ? .24 : modo === 'tensao' ? .1 : .16; if (!M.on) a = b = m = 0; g3.gain.setTargetAtTime(m, ac.currentTime, .8); g1.gain.setTargetAtTime(a, ac.currentTime, modo === 'pulou' ? .05 : .35); g2.gain.setTargetAtTime(b, ac.currentTime, modo === 'pulou' ? .05 : .35); fontes.forEach(function (s) { s.playbackRate.setTargetAtTime(v, ac.currentTime, .6); });
   }
   M.clima = function (m, n) { if (m === modo && n === niv) return; modo = m; niv = n; vol(); };
   function pega(u, cb) { var x = new XMLHttpRequest(); x.open('GET', u); x.responseType = 'arraybuffer'; x.onerror = function () { tem = 0; }; x.onload = function () { if (x.status !== 200) return x.onerror(); ac.decodeAudioData(x.response, cb, x.onerror); }; x.send(); }
   function liga() {
     if (document.hidden) return; if (ac.state !== 'running') ac.resume(); if (tem) return; tem = 1; var B = []; function foi(i) { return function (b) { B[i] = b; if (!B[0] || !B[1]) return; var t = ac.currentTime + .08; fontes = B.map(function (b, k) { var s = ac.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = .5; s.loopEnd = .5 + D; s.connect(k ? g2 : g1); s.start(t, .5); return s; }); M.toca = true; vol(); }; }
+    pega('som/mar.mp3?v=1', function (b) { var s = ac.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = .5; s.loopEnd = 32.5; s.connect(g3); s.start(0, .5); vol(); });
     pega('som/tema.mp3?v=1', foi(0)); pega('som/suspense.mp3?v=1', foi(1));
   }
   M.troca = function (v) { M.on = v; try { localStorage.setItem('pm_musica', v ? '1' : '0'); } catch (e) { } liga(); vol(); };
