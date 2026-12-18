@@ -1,0 +1,31 @@
+@font-face{font-family:Pirata;src:url(fonte.woff2) format("woff2");font-display:block}@font-face{font-family:Outfit;src:url(../fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{font-size:1vw;font-size:min(1vw,1.7778vh)}
+body{background:#0d0603;color:#f6e7c4;font-family:Outfit,system-ui,sans-serif;overflow:hidden;height:100vh;display:flex;align-items:center;justify-content:center}
+#tela{position:relative;width:100rem;height:56.25rem;overflow:hidden;background:#1a0d06}
+#palco{position:absolute;inset:0;transform-origin:50% 55%;will-change:transform}
+/* cena em camadas */
+.cena,.cam{position:absolute;inset:0}.cena img,.cena i{position:absolute;display:block}.cena .fundo{left:0;top:0;width:100%;height:100%}.cena .pir{transform-origin:50% 60%;will-change:transform}.cena .s,.cena .u{visibility:hidden}.cena[data-cara=s] .n,.cena[data-cara=u] .n{visibility:hidden}.cena[data-cara=s] .s,.cena[data-cara=u] .u{visibility:inherit}
+.esp.sel{-webkit-filter:drop-shadow(0 0 .5rem #ffe27a) drop-shadow(0 0 1.3rem #ffb52e) brightness(1.2);filter:drop-shadow(0 0 .5rem #ffe27a) drop-shadow(0 0 1.3rem #ffb52e) brightness(1.2)}
+#sombra{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(5,2,1,0) 26%,rgba(5,2,1,.93) 82%);opacity:.25;pointer-events:none}
+.papel{background:linear-gradient(#f3dfb0,#dcbc80);color:#3a1d0c;box-shadow:inset 0 0 3rem rgba(138,90,36,.6);clip-path:polygon(0 3%,3% 0,20% 1.5%,48% 0,75% 2%,98% 0,100% 5%,99% 35%,100% 66%,99% 97%,96% 100%,70% 98.5%,44% 100%,18% 98%,2% 100%,0 95%,1% 60%,0 30%)}
+#vez{position:absolute;left:3rem;top:3rem;width:28rem;min-height:15.6rem;padding:1.7rem 1.4rem 1.8rem;text-align:center;z-index:5;transform-origin:0 0;transition:transform .9s cubic-bezier(.6,0,.2,1)}#vez.grande{transform:translate(19rem,10rem) scale(2)}
+#vez small{display:block;font:400 2.4rem/2.9rem Pirata,serif;letter-spacing:.2rem;text-transform:uppercase}#vez b{display:block;font:400 5rem/6.2rem Pirata,serif;color:#8e1515;text-transform:uppercase;white-space:nowrap}#vez i{display:block;font:600 1.5rem/1.9rem Outfit,sans-serif;min-height:1.9rem}
+#gente{position:absolute;right:3rem;top:3rem;width:19rem;padding:1.2rem 1.3rem 1.4rem;list-style:none;z-index:4}#gente li{display:flex;align-items:center;gap:.8rem;height:3.5rem;margin:0 -.5rem;padding:0 .7rem;border-radius:.7rem;font-size:1.8rem;font-weight:700;white-space:nowrap}#gente .m{height:2.8rem;font-size:1.55rem}#gente .vez{background:#8e1515;color:#ffe9b8}#gente .fora{opacity:.45;text-decoration:line-through}#gente .off{opacity:.6}
+.rosto{flex:none;display:block;width:3rem;height:3rem;background:url(../pizza/img/rostos.webp?v=3) 0 0/1800% 100%}#gente .m .rosto{width:2.4rem;height:2.4rem}
+#resta{position:absolute;left:3rem;bottom:2.6rem;z-index:4;display:flex;align-items:center;gap:1rem;padding:.6rem 1.7rem .7rem;border:.16rem solid #c48f3a;border-radius:1.1rem;background:rgba(20,10,5,.85);font-size:1.7rem;font-weight:600}#resta b{font:400 3.6rem/4rem Pirata,serif;color:#ffcf63}
+#canto{position:absolute;right:3rem;bottom:2.6rem;z-index:4;padding:.6rem 1.3rem;border-radius:1rem;background:rgba(20,10,5,.75);text-align:center;font-size:1.15rem;line-height:1.5rem}#canto b{display:block;font-size:1.9rem;line-height:2.2rem;letter-spacing:.2rem;color:#ffcf63}
+/* fumaça e lascas */
+.fum{position:absolute;width:9rem;height:9rem;margin:-4.5rem;border-radius:50%;background:radial-gradient(circle,rgba(255,244,220,.95),rgba(225,200,160,.5) 55%,rgba(225,200,160,0) 72%);animation:fum .95s ease-out forwards}@keyframes fum{from{transform:scale(.2)}to{transform:translate(var(--x),var(--y)) scale(2.1);opacity:0}}
+.las{position:absolute;width:2.6rem;height:.6rem;border-radius:.15rem;background:#8d5a30;animation:las 1.3s cubic-bezier(.2,.6,.5,1) forwards}@keyframes las{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+#estouro{position:absolute;inset:0;z-index:20;background:radial-gradient(circle at 72% 50%,rgba(140,45,10,.72),rgba(12,4,2,.94) 75%);animation:surge .35s}@keyframes surge{from{opacity:0}}
+#estouro>div{position:absolute;left:5rem;top:0;bottom:0;width:53rem;display:flex;flex-direction:column;justify-content:center;gap:1.4rem}#estouro h2{font:400 6.4rem/7.4rem Pirata,serif;color:#ffcf63;text-transform:uppercase}#estouro p{font-size:2.5rem;line-height:3.3rem;font-weight:600;text-wrap:balance}#estouro p.k{font-size:1.9rem;line-height:2.6rem;font-weight:500;opacity:.85}
+#estouro .boneco{position:absolute;right:4rem;top:3.4rem;height:49.5rem;animation:cai .9s cubic-bezier(.3,1.5,.5,1) backwards,danca 1s .9s ease-in-out infinite alternate}@keyframes cai{from{transform:translateY(-58rem) rotate(-30deg)}}@keyframes danca{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(-1.4rem)}}
+#estouro.fim .rosto{width:11rem;height:11rem}
+/* sala */
+#entra{position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(10,4,2,.5)}
+#cx{display:flex;gap:3.6rem;align-items:center;width:84rem;padding:3.4rem 4rem}#cx>div:first-child{flex:none;width:23rem;text-align:center}#qr{width:22rem;height:22rem;margin:0 auto}#qr svg{display:block;width:100%;height:100%;mix-blend-mode:multiply}#cod{margin:.8rem 0 .2rem .4rem;font-size:4.6rem;line-height:5rem;font-weight:800;letter-spacing:.5rem;color:#8e1515}#cx small{display:block;font-size:1.45rem;line-height:1.9rem;font-weight:500}
+#cx h1{font:400 5.4rem/6.6rem Pirata,serif;color:#8e1515;text-transform:uppercase;white-space:nowrap}#hist{margin-top:.6rem;font-size:1.9rem;line-height:2.7rem;font-weight:500}#txt{margin-top:1.4rem;font-size:2rem;line-height:2.6rem;font-weight:700}
+#turma{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;margin-top:1rem}#turma div{display:flex;align-items:center;gap:.5rem;font-size:1.65rem;font-weight:700}#turma small{display:inline;font-size:1.3rem}
+#menu,#liga{position:absolute;z-index:41;padding:.7rem 1.8rem;border:.16rem solid #c48f3a;border-radius:1rem;background:#241208;color:#ffe9b8;font:600 1.6rem/2.1rem Outfit,sans-serif;cursor:pointer;outline:0}#menu{right:1.6rem;bottom:1.2rem}#menu:focus,#liga:focus{background:#ffcf63;color:#2a1206;box-shadow:0 0 0 .4rem rgba(255,207,99,.45)}#liga{left:50%;transform:translateX(-50%);top:.8rem;z-index:42}
