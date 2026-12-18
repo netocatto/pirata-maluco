@@ -37,7 +37,7 @@
   app.addEventListener('click', function (e) { var a = e.target.closest('[data-a]'); if (!a || a.disabled) return; var t = a.dataset.a; if (t === 'troca') { troca = true; return entrada(); } if (t === 'para' && !confirm('Parar esta partida?')) return; C.pede({ a: t, v: a.dataset.v, n: v.n }); });
 
   // ---------- escolher: o mesmo barril da TV, com as espadas que sobraram. O toque pega a mais próxima
-  function encaixa() { var w = innerWidth, h = innerHeight, alto = h - 190, s = Math.min(w / 850, alto / 960), c = $('cena'); s = Math.max(s, w / 1920); c.style.width = 1920 * s + 'px'; c.style.height = 1080 * s + 'px'; c.style.left = (w - 1920 * s) / 2 + 'px'; c.style.top = 92 + (alto - 1000 * s) / 2 + 'px'; encaixa.s = s; }
+  function encaixa() { var w = innerWidth, h = innerHeight, alto = h - 190, s = Math.min(w / 850, alto / 1040), c = $('cena'); s = Math.max(s, w / 1920); c.style.width = 1920 * s + 'px'; c.style.height = 1080 * s + 'px'; c.style.left = (w - 1920 * s) / 2 + 'px'; c.style.top = 92 + (alto - 1000 * s) / 2 + 'px'; encaixa.s = s; }
   function escolhe() { if (!C1) C1 = Cena($('cena')); so('escolhe'); encaixa(); for (var i = 0; i < 24; i++) C1.tem(i, v.esp[i] === '1'); if (sel < 0 && v.sel >= 0) sel = v.sel; if (sel >= 0 && v.esp[sel] !== '1') sel = -1; pinta(); }
   function pinta() { C1.marca(sel); $('pega').disabled = sel < 0; $('pega').textContent = sel < 0 ? 'Escolha uma espada' : 'Puxar esta espada'; }
   function marca(i) { if (i === sel) return; sel = i; vibra(15); pinta(); C.pede({ a: 'esc', i: i, n: v.n }); }
