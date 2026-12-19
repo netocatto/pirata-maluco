@@ -103,14 +103,15 @@
     try { v = JSON.parse(sessionStorage.getItem(CH)); } catch (e) { } if (v && v.cod === c && Date.now() - v.em < 2 * 3600e3) { E = v; E.q = E.q || 24; if (E.P) E.P.q = E.P.q || 24; E.js.forEach(function (j) { presenca(j.u, false); }); } desde = Date.now(); window.__joinURL = u; desenha();
   } });
   // a TV pode ter guardado uma página antiga: na sala de espera, confere a versão publicada e recarrega uma vez
-  var VERSAO = '4'; function confere() { var x = new XMLHttpRequest(); x.open('GET', 'versao.txt?' + Date.now()); x.onload = function () { var n = x.responseText.trim(); if (x.status !== 200 || !/^\d+$/.test(n) || +n <= +VERSAO || E.et !== 'sala' || new URLSearchParams(location.search).get('v') === n) return; location.replace('?v=' + n); }; x.send(); } confere(); setInterval(function () { if (E.et === 'sala') confere(); }, 60000);
+  var VERSAO = '5'; function confere() { var x = new XMLHttpRequest(); x.open('GET', 'versao.txt?' + Date.now()); x.onload = function () { var n = x.responseText.trim(); if (x.status !== 200 || !/^\d+$/.test(n) || +n <= +VERSAO || E.et !== 'sala' || new URLSearchParams(location.search).get('v') === n) return; location.replace('?v=' + n); }; x.send(); } confere(); setInterval(function () { if (E.et === 'sala') confere(); }, 60000);
   // tela cheia: clique, tecla F ou seta do controle até o botão e OK
   (function () {
-    var d = document, r = d.documentElement, b = $('cheia'), pede = r.requestFullscreen || r.webkitRequestFullscreen, sai = d.exitFullscreen || d.webkitExitFullscreen; if (!pede || !sai) return; b.hidden = false;
+    var d = document, r, pede, sai; try { if (window.top !== window && window.top.document) d = window.top.document; } catch (e) { }       // aberto pelo menu em tela cheia: vale a página de fora
+    r = d.documentElement; var b = $('cheia'); pede = r.requestFullscreen || r.webkitRequestFullscreen; sai = d.exitFullscreen || d.webkitExitFullscreen; if (!pede || !sai) return; b.hidden = false;
     function ta() { return d.fullscreenElement || d.webkitFullscreenElement; } function troca() { try { var p = ta() ? sai.call(d) : pede.call(r); if (p && p.catch) p.catch(function () { }); } catch (e) { } }
     function muda() { var x = !!ta(); b.className = x ? 'on' : ''; b.title = x ? 'Sair da tela cheia' : 'Tela cheia'; b.setAttribute('aria-label', b.title); }
-    b.onclick = function () { troca(); b.blur(); if (!$('menu').hidden) $('menu').focus(); }; d.addEventListener('fullscreenchange', muda); d.addEventListener('webkitfullscreenchange', muda);
-    addEventListener('keydown', function (e) { if (e.key === 'f' || e.key === 'F') return e.ctrlKey || e.metaKey || e.altKey ? 0 : troca(); if (!/^Arrow/.test(e.key) || !$('liga').hidden) return; e.preventDefault(); if (d.activeElement === b) { b.blur(); if (!$('menu').hidden) $('menu').focus(); } else b.focus(); });
+    b.onclick = function () { troca(); b.blur(); if (!$('menu').hidden) $('menu').focus(); }; ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (n) { d.addEventListener(n, muda); addEventListener('pagehide', function () { d.removeEventListener(n, muda); }); }); muda();
+    addEventListener('keydown', function (e) { if (e.key === 'f' || e.key === 'F') return e.ctrlKey || e.metaKey || e.altKey ? 0 : troca(); if (!/^Arrow/.test(e.key) || !$('liga').hidden) return; e.preventDefault(); if (document.activeElement === b) { b.blur(); if (!$('menu').hidden) $('menu').focus(); } else b.focus(); });
   })();
   ['pulo', 'chapeu'].forEach(function (n) { new Image().src = 'img/' + n + '.webp?v=3'; });
   window.__pm = { E: function () { return E; }, T: T, C: function () { return C; }, muda: mudou, alvo: function () { return [alvo, anda]; } }; $('menu').onclick = menu; $('liga').onclick = function () { setTimeout(aviso, 300); }; $('menu').focus(); desenha();
