@@ -68,7 +68,11 @@
   requestAnimationFrame(quadro);
   function pula() {       // salto: o pirata sai pelo alto, o chapéu vai atrás
     C.pirata(false); var at = document.querySelector('.atras'), D = CENA_D, x, i, id = ++pulando, L = document.createElement('div'); L.className = 'cam'; L.innerHTML = Cena.img('pulo', D.pulo) + Cena.img('chapeu', D.chapeu); at.appendChild(L); var p = L.children[0], c = L.children[1], t0 = performance.now();
-    (function vai(t) { var s = (t - t0) / 1000 * VEL; if (id !== pulando || s > 2.6) { L.remove(); return; } p.style.transform = 'translateY(' + (38 - 250 * s + 20 * s * s).toFixed(2) + '%) scale(1.08) rotate(' + (s * 60).toFixed(1) + 'deg)'; var u = Math.max(0, s - .07); c.style.transform = 'translate(' + (u * 45) + '%,' + (20 - 640 * u + 330 * u * u).toFixed(1) + '%) scale(1.15) rotate(' + (u * 200).toFixed(1) + 'deg)'; requestAnimationFrame(vai); })(t0);
+    (function vai(t) {       // agacha, sai voando esticado, gira balançando; o chapéu escapa e voa mais alto
+      var s = (t - t0) / 1000 * VEL; if (id !== pulando || s > 2.6) { L.remove(); return; } var k = Math.min(1, s / .16), u = Math.max(0, s - .16), e = Math.max(0, 1 - u * 4), y, sx, sy, r;
+      if (s < .16) { y = 38 + 7 * k; sx = 1.08 * (1 + .1 * k); sy = 1.08 * (1 - .14 * k); r = 0; } else { y = 45 - 220 * u + 70 * u * u; sx = 1.08 * (1 - .08 * e); sy = 1.08 * (1 + .18 * e); r = Math.sin(u * 7) * 14 + u * 35; }
+      p.style.transform = 'translate(' + (u * 18).toFixed(2) + '%,' + y.toFixed(2) + '%) rotate(' + r.toFixed(1) + 'deg) scale(' + sx.toFixed(3) + ',' + sy.toFixed(3) + ')';
+      var w = Math.max(0, u - .04); c.style.transform = 'translate(' + (-w * 60).toFixed(1) + '%,' + (20 - 760 * w + 300 * w * w).toFixed(1) + '%) scale(1.15) rotate(' + (-w * 260 + Math.sin(w * 12) * 20).toFixed(1) + 'deg)'; requestAnimationFrame(vai); })(t0);
     var F = document.createElement('div'); F.className = 'cam'; x = ''; for (i = 0; i < 12; i++) { var an = Math.PI * (i / 11), q = 10 + Math.random() * 9; x += '<b class="fum" style="left:50%;top:46%;--x:' + (Math.cos(an) * q * 1.5).toFixed(1) + 'rem;--y:' + (-Math.sin(an) * q).toFixed(1) + 'rem"></b>'; } for (i = 0; i < 16; i++) x += '<b class="las" style="left:50%;top:46%;--x:' + ((Math.random() - .5) * 70).toFixed(1) + 'rem;--y:' + (-12 - Math.random() * 26).toFixed(1) + 'rem;--r:' + Math.round((Math.random() - .5) * 1400) + 'deg"></b>'; F.innerHTML = x; $('cena').appendChild(F); setTimeout(function () { F.remove(); }, 1500);
   }
 
@@ -106,7 +110,7 @@
     try { v = JSON.parse(sessionStorage.getItem(CH)); } catch (e) { } if (v && v.cod === c && Date.now() - v.em < 2 * 3600e3) { E = v; E.q = E.q || 24; if (E.P) E.P.q = E.P.q || 24; E.js.forEach(function (j) { presenca(j.u, false); }); } desde = Date.now(); window.__joinURL = u; desenha();
   } });
   // a TV pode ter guardado uma página antiga: na sala de espera, confere a versão publicada e recarrega uma vez
-  var VERSAO = '6'; function confere() { var x = new XMLHttpRequest(); x.open('GET', 'versao.txt?' + Date.now()); x.onload = function () { var n = x.responseText.trim(); if (x.status !== 200 || !/^\d+$/.test(n) || +n <= +VERSAO || E.et !== 'sala' || new URLSearchParams(location.search).get('v') === n) return; location.replace('?v=' + n); }; x.send(); } confere(); setInterval(function () { if (E.et === 'sala') confere(); }, 60000);
+  var VERSAO = '7'; function confere() { var x = new XMLHttpRequest(); x.open('GET', 'versao.txt?' + Date.now()); x.onload = function () { var n = x.responseText.trim(); if (x.status !== 200 || !/^\d+$/.test(n) || +n <= +VERSAO || E.et !== 'sala' || new URLSearchParams(location.search).get('v') === n) return; location.replace('?v=' + n); }; x.send(); } confere(); setInterval(function () { if (E.et === 'sala') confere(); }, 60000);
   // tela cheia: clique, tecla F ou seta do controle até o botão e OK
   (function () {
     var d = document, r, pede, sai; try { if (window.top !== window && window.top.document) d = window.top.document; } catch (e) { }       // aberto pelo menu em tela cheia: vale a página de fora
