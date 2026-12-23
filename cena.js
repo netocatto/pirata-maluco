@@ -28,6 +28,6 @@
     X.esp.forEach(function (e, i) { C.poe(i, 0); }); C.cara('n'); return C;
   }
   G.Cena = Cena; Cena.img = img; Cena.p = p;
-  G.rosto = function (b) { var i = ELENCO.map(function (x) { return x[0]; }).indexOf(b); return '<i class="rosto" style="background-position:' + (i * 100 / 17).toFixed(3) + '% 0"></i>'; };
+  G.rosto = function (b) { var i = ELENCO.map(function (x) { return x[0]; }).indexOf(b); return '<i class="rosto" style="background-position:' + (Math.max(0, i) * 100 / (ELENCO.length - 1)).toFixed(3) + '% 0"></i>'; };
   G.esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); };
 })(window);

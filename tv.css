@@ -21,7 +21,7 @@ body{background:#0d0603;color:#f6e7c4;font-family:Outfit,system-ui,sans-serif;ov
 #vez{position:absolute;left:3rem;top:3rem;width:28rem;min-height:15.6rem;padding:1.7rem 1.4rem 1.8rem;text-align:center;z-index:5;transform-origin:0 0;transition:transform .9s cubic-bezier(.6,0,.2,1)}#vez.grande{transform:translate(19rem,10rem) scale(2)}
 #vez small{display:block;font:400 2.4rem/2.9rem Pirata,serif;letter-spacing:.2rem;text-transform:uppercase}#vez b{display:block;font:400 5rem/6.2rem Pirata,serif;color:#8e1515;text-transform:uppercase;white-space:nowrap}#vez i{display:block;font:600 1.5rem/1.9rem Outfit,sans-serif;min-height:1.9rem}
 #gente{position:absolute;right:3rem;top:3rem;width:19rem;padding:1.2rem 1.3rem 1.4rem;list-style:none;z-index:4}#gente li{display:flex;align-items:center;gap:.8rem;height:3.5rem;margin:0 -.5rem;padding:0 .7rem;border-radius:.7rem;font-size:1.8rem;font-weight:700;white-space:nowrap}#gente .m{height:2.8rem;font-size:1.55rem}#gente .vez{background:#8e1515;color:#ffe9b8}#gente .fora{opacity:.45;text-decoration:line-through}#gente .off{opacity:.6}
-.rosto{flex:none;display:block;width:3rem;height:3rem;background:url(../pizza/img/rostos.webp?v=3) 0 0/1800% 100%}#gente .m .rosto{width:2.4rem;height:2.4rem}
+.rosto{flex:none;display:block;width:3rem;height:3rem;background:url(../turma/rostos.webp?v=1) 0 0/2800% 100%}#gente .m .rosto{width:2.4rem;height:2.4rem}
 #resta{position:absolute;left:3rem;bottom:2.6rem;z-index:4;display:flex;align-items:center;gap:1rem;padding:.6rem 1.7rem .7rem;border:.16rem solid #c48f3a;border-radius:1.1rem;background:rgba(20,10,5,.85);font-size:1.7rem;font-weight:600}#resta b{font:400 3.6rem/4rem Pirata,serif;color:#ffcf63}
 #canto{position:absolute;right:3rem;bottom:2.6rem;z-index:4;padding:.6rem 1.3rem;border-radius:1rem;background:rgba(20,10,5,.75);text-align:center;font-size:1.15rem;line-height:1.5rem}#canto b{display:block;font-size:1.9rem;line-height:2.2rem;letter-spacing:.2rem;color:#ffcf63}
 /* fumaça e lascas */
@@ -40,3 +40,4 @@ body{background:#0d0603;color:#f6e7c4;font-family:Outfit,system-ui,sans-serif;ov
 /* tela cheia: discreto no canto, acende ao passar ou focar */
 #cheia{position:absolute;right:.35rem;top:.35rem;z-index:43;width:2.5rem;height:2.5rem;padding:.45rem;border:0;border-radius:.6rem;background:rgba(20,10,5,.35);color:#ffe9b8;opacity:.5;cursor:pointer;outline:0;transition:opacity .2s}#cheia:hover,#cheia:focus{opacity:1;background:#241208}#cheia:focus{box-shadow:0 0 0 .22rem #ffcf63}
 #cheia svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}#cheia .fecha,#cheia.on .abre{display:none}#cheia.on .fecha{display:inline}
+.rosto{border-radius:50%}
