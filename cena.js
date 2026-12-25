@@ -1,6 +1,6 @@
 // Monta o barril com as espadas (16, 20 ou 24, cada quantidade com o seu barril), igual na TV e no celular. Tudo em % de uma tela de 1920 x 1080.
 (function (G) {
-  var D = CENA_D, W = 1920, H = 1080, V = '?v=3', p = function (v, t) { return (v / t * 100).toFixed(3) + '%'; };
+  var D = CENA_D, W = 1920, H = 1080, FOLGA = 22, V = '?v=3', p = function (v, t) { return (v / t * 100).toFixed(3) + '%'; };
   function lugar(q) { return 'left:' + p(q[0], W) + ';top:' + p(q[1], H) + ';width:' + p(q[2], W) + ';height:' + p(q[3], H); }
   function folha(q, t, nome) { return lugar(q) + ';background:url(img/' + nome + '.webp' + V + ') ' + (t[0] === q[6] ? 0 : p(q[4], t[0] - q[6])) + ' ' + (t[1] === q[7] ? 0 : p(q[5], t[1] - q[7])) + '/' + p(t[0], q[6]) + ' ' + p(t[1], q[7]); }
   function img(n, q, id) { return '<img alt="" ' + (id ? 'class="' + id + '" ' : '') + 'src="img/' + n + '.webp' + V + '" style="' + lugar(q) + '">'; }
@@ -19,7 +19,9 @@
     var E = [], S = [], pir = [].slice.call(el.querySelectorAll('.pir')); [].forEach.call(el.querySelectorAll('[data-e]'), function (x) { E[+x.dataset.e] = { el: x, mv: [].slice.call(x.querySelectorAll('.mv')), corte: x.firstChild }; }); [].forEach.call(el.querySelectorAll('[data-s]'), function (x) { S[+x.dataset.s] = x; });
     C.esp = E;
     // t: 0 enfiada até o cabo, 1 fora. extra = { x, y (px), r } depois de sair
-    C.poe = function (i, t, ex) { var e = X.esp[i], k = e.k + (1 - e.k) * t, x = (e.g0[0] - e.g1[0]) * (1 - t), y = (e.g0[1] - e.g1[1]) * (1 - t), tr; if (ex) { x += ex.x; y += ex.y; } tr = 'translate(' + p(x, W) + ',' + p(y, H) + ') scale(' + k.toFixed(4) + ')' + (ex ? ' rotate(' + ex.r + 'deg)' : ''); E[i].mv.forEach(function (m) { m.style.transform = tr; }); var c = ex ? 'none' : E[i].c || (E[i].c = corte(e)); if (E[i].ult !== c) { E[i].ult = c; E[i].corte.style.clipPath = E[i].corte.style.webkitClipPath = c; } S[i].style.opacity = Math.max(0, 1 - t * 1.15); };
+    // espada enfiada até o fim: a guarda encosta no barril (sobram FOLGA px de lâmina à vista), em vez de parar com um pedaço da lâmina para fora
+    function fundo(e) { if (e.fd === undefined) { var a = Math.hypot(e.s[0] - e.g0[0], e.s[1] - e.g0[1]), b = Math.hypot(e.g0[0] - e.g1[0], e.g0[1] - e.g1[1]); e.fd = b ? Math.max(0, a - FOLGA) / b : 0; } return e.fd; }
+    C.poe = function (i, t, ex) { var e = X.esp[i], te = t * (1 + fundo(e)) - fundo(e), k = e.k + (1 - e.k) * te, x = (e.g0[0] - e.g1[0]) * (1 - te), y = (e.g0[1] - e.g1[1]) * (1 - te), tr; if (ex) { x += ex.x; y += ex.y; } tr = 'translate(' + p(x, W) + ',' + p(y, H) + ') scale(' + k.toFixed(4) + ')' + (ex ? ' rotate(' + ex.r + 'deg)' : ''); E[i].mv.forEach(function (m) { m.style.transform = tr; }); var c = ex ? 'none' : E[i].c || (E[i].c = corte(e)); if (E[i].ult !== c) { E[i].ult = c; E[i].corte.style.clipPath = E[i].corte.style.webkitClipPath = c; } S[i].style.opacity = Math.max(0, 1 - t * 1.15); };
     C.tem = function (i, sim) { E[i].el.style.display = sim ? '' : 'none'; S[i].style.display = sim ? '' : 'none'; };
     C.marca = function (i) { E.forEach(function (e, k) { e.el.classList.toggle('sel', k === i); }); };
     C.cara = function (c) { if (C.c === c) return; C.c = c; el.setAttribute('data-cara', c); };
